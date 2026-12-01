@@ -2,6 +2,16 @@
 {% extends "base.html" %}
 
 {% block contenido %}
+  {% if user.is_authenticated %}
+    <p>
+      <a href="{% url 'publicacion_nueva' %}">Escribir una publicación nueva</a>
+    </p>
+  {% else %}
+    <p>
+      ¿Aún no tienes cuenta? <a href="{% url 'registro' %}">Regístrate aquí</a> para comenzar a publicar.
+    </p>
+  {% endif %}
+
   {% for publicacion in publicaciones %}
     <article class="publicacion">
       <h2><a href="{{ publicacion.get_absolute_url }}">{{ publicacion.titulo }}</a></h2>
